@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>श्रौतमणिः | Śrauta Yajña Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Base Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Roboto', sans-serif; background:#f5f7fa; color:#333; }
+
+/* Top Bar */
+#topbar { text-align:center; background:#1e3a8a; color:#fff; padding:5px; font-weight:bold; position:relative; }
+#lang-toggle { position:absolute; top:5px; right:10px; background:#ff6b6b; color:#fff; border:none; padding:5px 12px; border-radius:5px; cursor:pointer; font-weight:bold; }
+
+/* Navigation */
+nav { position:sticky; top:0; background:#1e3a8a; padding:10px 20px; z-index:1000; display:flex; justify-content:space-between; align-items:center; }
+.nav-links { display:flex; gap:15px; flex-wrap:wrap; }
+.nav-links a { color:#fff; text-decoration:none; font-weight:bold; transition:0.3s; }
+.nav-links a:hover { color:#ffdd57; }
+.hamburger { display:none; flex-direction:column; cursor:pointer; gap:4px; }
+.hamburger div { width:25px; height:3px; background:#fff; border-radius:2px; }
+
+/* Header */
+header { 
+  height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+  background: linear-gradient(-45deg, #ff6b6b, #f8e16c, #6bc1ff, #a8ff78);
+  background-size: 400% 400%; animation: gradient 20s ease infinite; color:#fff;
+}
+@keyframes gradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+header h1 { font-size:3em; text-shadow:0 2px 5px rgba(0,0,0,0.3); margin-bottom:15px; }
+header p { font-size:1.3em; margin-bottom:25px; }
+.btn { display:inline-block; padding:12px 30px; background:#fff; color:#ff6b6b; font-weight:bold; border-radius:30px; transition:0.3s; text-decoration:none; }
+.btn:hover { background:#ffecec; transform:translateY(-3px); }
+
+/* Sections */
+section { padding:60px 20px; max-width:1100px; margin:0 auto; border-radius:15px; margin-bottom:50px; box-shadow:0 8px 20px rgba(0,0,0,0.05); opacity:0; transform:translateY(50px); transition:0.6s; }
+section h2 { text-align:center; font-size:2em; margin-bottom:40px; color:#1e3a8a; }
+.show { opacity:1; transform:translateY(0); }
+
+/* About/परिचयः */
+.about { display:flex; flex-direction:column; gap:20px; background:#fff8f0; padding:40px; }
+.about p { line-height:1.6; }
+
+/* History/इतिहासः */
+.history { background:#f0f4f8; padding:40px; }
+
+/* Methodology/पद्धतिः */
+.method { background:#f0fff4; padding:40px; }
+
+/* Scriptures/ग्रन्थाः */
+.scriptures { background:#fff7ed; padding:40px; }
+.scriptures ul { list-style:none; padding-left:0; }
+.scriptures li { margin-bottom:15px; }
+
+/* Gallery/चित्राणि */
+.gallery { background:#f0f0ff; padding:40px; }
+.gallery-tabs { display:flex; justify-content:center; gap:15px; margin-bottom:30px; flex-wrap:wrap; }
+.gallery-tab { padding:10px 25px; cursor:pointer; background:#1e3a8a; color:#fff; border:none; border-radius:30px; font-weight:bold; transition:0.3s; }
+.gallery-tab:hover { background:#3b82f6; }
+.gallery-tab.active { background:#ff6b6b; }
+.gallery-content { display:none; }
+.gallery-content ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; padding:0; }
+.gallery-content li { background:#fff; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.1); padding:10px; text-align:center; }
+.gallery-content img { width:100%; border-radius:15px; transition:0.3s; }
+.gallery-content img:hover { transform:scale(1.05); }
+
+/* Contact */
+.contact { background:#fff7ed; text-align:center; padding:40px; }
+.contact a { display:inline-block; margin:10px 15px; padding:12px 25px; background:#d97706; color:#fff; border-radius:30px; font-weight:bold; transition:0.3s; text-decoration:none; }
+.contact a:hover { background:#b45309; transform:translateY(-3px); }
+
+/* Footer */
+footer { text-align:center; padding:30px 20px; background:#1e3a8a; color:#fff; }
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links { display:none; flex-direction:column; background:#1e3a8a; position:absolute; top:50px; right:0; width:200px; padding:20px; border-radius:10px; }
+  .nav-links.show { display:flex; }
+  .hamburger { display:flex; }
+  .gallery-content ul { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar with live date -->
+<div id="topbar">
+  <span id="datetime">Loading Date & Time...</span>
+  <button id="lang-toggle" onclick="toggleLanguage()">संस्कृत / English</button>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo" style="color:#fff; font-weight:bold;">श्रौतमणिः</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" data-en="Introduction" data-sa="परिचयः">परिचयः</a>
+    <a href="#history" data-en="History" data-sa="इतिहासः">इतिहासः</a>
+    <a href="#method" data-en="Methodology" data-sa="पद्धतिः">पद्धतिः</a>
+    <a href="#scriptures" data-en="Scriptures" data-sa="ग्रन्थाः">ग्रन्थाः</a>
+    <a href="#gallery" data-en="Images" data-sa="चित्राणि">चित्राणि</a>
+    <a href="#contact" data-en="Contact" data-sa="सम्पर्कः">सम्पर्कः</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header id="home">
+  <h1 data-en="Śrauta Yajña Portal" data-sa="श्रौतमणिः">श्रौतमणिः</h1>
+  <p data-en="Comprehensive Guide to Śrauta Yajñas" data-sa="श्रौत यज्ञेषु समग्र मार्गदर्शनम्">श्रौत यज्ञेषु समग्र मार्गदर्शनम्</p>
+</header>
+
+<!-- Introduction/परिचयः -->
+<section id="about" class="about">
+  <h2 data-en="Introduction" data-sa="परिचयः">परिचयः</h2>
+  <p data-en="Welcome to Shroutamaniḥ, your portal to learn about Śrauta Yajña, its history, methodology, and practices." 
+     data-sa="श्रौतमणिषु स्वागतं। अत्र भवतः श्रौत यज्ञस्य इतिहासः, पद्धतिः, साधनानि च ज्ञायन्ते।">
+     स्वागतं! अत्र श्रौत यज्ञस्य समग्र मार्गदर्शनम्।
+  </p>
+</section>
+
+<!-- History/इतिहासः -->
+<section id="history" class="history">
+  <h2 data-en="History" data-sa="इतिहासः">इतिहासः</h2>
+  <p>Placeholder for Śrauta Yajña historical background and development.</p>
+</section>
+
+<!-- Methodology/पद्धतिः -->
+<section id="method" class="method">
+  <h2 data-en="Methodology" data-sa="पद्धतिः">पद्धतिः</h2>
+  <p>Placeholder for Yajña procedures, steps, and traditional practices.</p>
+</section>
+
+<!-- Scriptures/ग्रन्थाः -->
+<section id="scriptures" class="scriptures">
+  <h2 data-en="Scriptures" data-sa="ग्रन्थाः">ग्रन्थाः</h2>
+  <ul>
+    <li>Ṛgveda Samhitā</li>
+    <li>Yajurveda Samhitā</li>
+    <li>Sāmaveda Samhitā</li>
+    <li>Atharvaveda Samhitā</li>
+    <li>Śrauta Sūtras</li>
+  </ul>
+</section>
+
+<!-- Gallery/चित्राणि -->
+<section id="gallery" class="gallery">
+  <h2 data-en="Images" data-sa="चित्राणि">चित्राणि</h2>
+  <div class="gallery-tabs">
+    <button class="gallery-tab" onclick="openGallery(event,'yajnapatra')">यज्ञपात्राणि</button>
+    <button class="gallery-tab" onclick="openGallery(event,'agni')">अग्निः</button>
+    <button class="gallery-tab" onclick="openGallery(event,'other')">अन्य</button>
+  </div>
+  <div id="yajnapatra" class="gallery-content">
+    <ul>
+      <li><img src="yajnapatra1.jpg" alt="Yajnapatra 1"><p>Yajnapatra Example 1</p></li>
+      <li><img src="yajnapatra2.jpg" alt="Yajnapatra 2"><p>Yajnapatra Example 2</p></li>
+    </ul>
+  </div>
+  <div id="agni" class="gallery-content">
+    <ul>
+      <li><img src="agni1.jpg" alt="Agni 1"><p>Agni Example 1</p></li>
+      <li><img src="agni2.jpg" alt="Agni 2"><p>Agni Example 2</p></li>
+    </ul>
+  </div>
+  <div id="other" class="gallery-content">
+    <ul>
+      <li><img src="other1.jpg" alt="Other 1"><p>Other Example 1</p></li>
+      <li><img src="other2.jpg" alt="Other 2"><p>Other Example 2</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact/सम्पर्कः -->
+<section id="contact" class="contact">
+  <h2 data-en="Contact" data-sa="सम्पर्कः">सम्पर्कः</h2>
+  <a href="mailto:example@email.com">ईमेल</a>
+  <a href="https://wa.me/911234567890">व्हाट्सएप्प</a>
+  <a href="https://linkedin.com/in/example">LinkedIn</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 श्रौतमणिः. All Rights Reserved.
+</footer>
+
+<script>
+// Hamburger toggle
+function toggleMenu() { document.getElementById("navLinks").classList.toggle("show"); }
+
+// Gallery tabs
+function openGallery(evt, tabName){
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("gallery-content");
+  for(i=0;i<tabcontent.length;i++){ tabcontent[i].style.display="none"; }
+  tablinks = document.getElementsByClassName("gallery-tab");
+  for(i=0;i<tablinks.length;i++){ tablinks[i].className = tablinks[i].className.replace(" active",""); }
+  document.getElementById(tabName).style.display="block";
+  evt.currentTarget.className += " active";
+}
+
+// Scroll animation
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", function(){
+  sections.forEach(section=>{
+    const rect = section.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){ section.classList.add("show"); }
+  });
+});
+
+// Live Date & Time (Vikram Samvat + Gregorian)
+function updateDateTime(){
+  const now = new Date();
+  const options = {weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit'};
+  let greg = now.toLocaleString('en-US', options);
+  let vikramSamvatYear = now.getFullYear() + 57; 
+  let vikramSamvat = `वि.सं. ${vikramSamvatYear}/${now.getMonth()+1}/${now.getDate()}`;
+  document.getElementById("datetime").innerText = `${greg} | ${vikramSamvat}`;
+}
+setInterval(updateDateTime,1000);
+updateDateTime();
+
+// Multilingual toggle
+let currentLang = 'sa';
+function toggleLanguage(){
+  currentLang = currentLang === 'sa' ? 'en' : 'sa';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.innerText = el.getAttribute(`data-${currentLang}`);
+  });
+}
+</script>
+
+</body>
+</html>
